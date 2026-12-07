@@ -8,6 +8,9 @@ Status: **Phase 0 + Phase 1** (Commerce domain, 12-calendar-month target). Every
 synthetic data with results measured by actually running the pipeline. Nothing here reproduces, or is
 evidence about, any employer's production system.
 
+**Live demo:** https://infinalab.github.io/clv/ (static build of `web/`, deployed by
+`.github/workflows/pages.yml` from the committed `artifacts/web/`).
+
 ## Run it
 
 Requirements: [uv](https://docs.astral.sh/uv/), Node 20+. CPU only; no GPU, API key or service.
