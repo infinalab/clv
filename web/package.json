@@ -1,0 +1,33 @@
+{
+  "name": "clv-observatory-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "gen:types": "node scripts/gen-types.mjs",
+    "artifacts": "node scripts/check-artifacts.mjs",
+    "dev": "npm run artifacts && vite",
+    "build": "npm run artifacts && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "node e2e/smoke.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "json-schema-to-typescript": "^16.0.0",
+    "playwright": "^1.65.2",
+    "typescript": "~5.9",
+    "vite": "^8.4.1",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "$defs": {
+    "Customer": {
+      "additionalProperties": false,
+      "properties": {
+        "abs_error_percentile": {
+          "title": "Abs Error Percentile",
+          "type": "number"
+        },
+        "cohort": {
+          "title": "Cohort",
+          "type": "string"
+        },
+        "cond_amount": {
+          "title": "Cond Amount",
+          "type": "number"
+        },
+        "entity_id": {
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "features": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Features",
+          "type": "object"
+        },
+        "hidden_at_as_of": {
+          "$ref": "#/$defs/HiddenAtAsOf"
+        },
+        "history_orders": {
+          "items": {
+            "$ref": "#/$defs/OrderEvent"
+          },
+          "title": "History Orders",
+          "type": "array"
+        },
+        "history_refunds": {
+          "items": {
+            "$ref": "#/$defs/RefundEvent"
+          },
+          "title": "History Refunds",
+          "type": "array"
+        },
+        "history_truncated": {
+          "title": "History Truncated",
+          "type": "boolean"
+        },
+        "observed_first_seen": {
+          "title": "Observed First Seen",
+          "type": "string"
+        },
+        "outcome": {
+          "$ref": "#/$defs/CustomerOutcome"
+        },
+        "p_positive": {
+          "title": "P Positive",
+          "type": "number"
+        },
+        "predictions": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Predictions",
+          "type": "object"
+        },
+        "selection_rule": {
+          "title": "Selection Rule",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity_id",
+        "cohort",
+        "selection_rule",
+        "abs_error_percentile",
+        "observed_first_seen",
+        "features",
+        "p_positive",
+        "cond_amount",
+        "predictions",
+        "history_orders",
+        "history_refunds",
+        "history_truncated",
+        "hidden_at_as_of",
+        "outcome"
+      ],
+      "title": "Customer",
+      "type": "object"
+    },
+    "CustomerOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "gross_recorded_spend": {
+          "title": "Gross Recorded Spend",
+          "type": "number"
+        },
+        "net_recorded_value": {
+          "title": "Net Recorded Value",
+          "type": "number"
+        },
+        "orders": {
+          "items": {
+            "$ref": "#/$defs/OrderEvent"
+          },
+          "title": "Orders",
+          "type": "array"
+        },
+        "refund_component": {
+          "title": "Refund Component",
+          "type": "number"
+        },
+        "refunds": {
+          "items": {
+            "$ref": "#/$defs/RefundEvent"
+          },
+          "title": "Refunds",
+          "type": "array"
+        }
+      },
+      "required": [
+        "gross_recorded_spend",
+        "refund_component",
+        "net_recorded_value",
+        "orders",
+        "refunds"
+      ],
+      "title": "CustomerOutcome",
+      "type": "object"
+    },
+    "HiddenAtAsOf": {
+      "additionalProperties": false,
+      "properties": {
+        "gross_amount": {
+          "title": "Gross Amount",
+          "type": "number"
+        },
+        "n_ledger_rows": {
+          "title": "N Ledger Rows",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "n_ledger_rows",
+        "gross_amount"
+      ],
+      "title": "HiddenAtAsOf",
+      "type": "object"
+    },
+    "OrderEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "title": "Amount",
+          "type": "number"
+        },
+        "brands": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Brands",
+          "type": "array"
+        },
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Categories",
+          "type": "array"
+        },
+        "coupon": {
+          "title": "Coupon",
+          "type": "boolean"
+        },
+        "lines": {
+          "title": "Lines",
+          "type": "integer"
+        },
+        "t": {
+          "title": "T",
+          "type": "string"
+        }
+      },
+      "required": [
+        "t",
+        "amount",
+        "lines",
+        "categories",
+        "brands",
+        "coupon"
+      ],
+      "title": "OrderEvent",
+      "type": "object"
+    },
+    "RefundEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "title": "Amount",
+          "type": "number"
+        },
+        "t": {
+          "title": "T",
+          "type": "string"
+        }
+      },
+      "required": [
+        "t",
+        "amount"
+      ],
+      "title": "RefundEvent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "title": "As Of",
+      "type": "string"
+    },
+    "customers": {
+      "items": {
+        "$ref": "#/$defs/Customer"
+      },
+      "title": "Customers",
+      "type": "array"
+    },
+    "fixture": {
+      "title": "Fixture",
+      "type": "boolean"
+    },
+    "fold_id": {
+      "title": "Fold Id",
+      "type": "string"
+    },
+    "label_end": {
+      "title": "Label End",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "selection_method": {
+      "title": "Selection Method",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "fixture",
+    "run_id",
+    "fold_id",
+    "as_of",
+    "label_end",
+    "selection_method",
+    "customers"
+  ],
+  "title": "CustomersArtifact",
+  "type": "object"
+}

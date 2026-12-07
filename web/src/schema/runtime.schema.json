@@ -1,0 +1,89 @@
+{
+  "$defs": {
+    "StageRuntime": {
+      "additionalProperties": false,
+      "properties": {
+        "machine": {
+          "title": "Machine",
+          "type": "string"
+        },
+        "platform": {
+          "title": "Platform",
+          "type": "string"
+        },
+        "process_peak_rss_mb": {
+          "title": "Process Peak Rss Mb",
+          "type": "number"
+        },
+        "python": {
+          "title": "Python",
+          "type": "string"
+        },
+        "rows": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rows"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "wall_seconds": {
+          "title": "Wall Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "stage",
+        "wall_seconds",
+        "process_peak_rss_mb",
+        "machine",
+        "platform",
+        "python"
+      ],
+      "title": "StageRuntime",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "note": {
+      "title": "Note",
+      "type": "string"
+    },
+    "runs": {
+      "additionalProperties": {
+        "items": {
+          "$ref": "#/$defs/StageRuntime"
+        },
+        "type": "array"
+      },
+      "title": "Runs",
+      "type": "object"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "note",
+    "generated_at",
+    "runs"
+  ],
+  "title": "RuntimeArtifact",
+  "type": "object"
+}

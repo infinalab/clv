@@ -1,0 +1,124 @@
+{
+  "$defs": {
+    "PredictionColumns": {
+      "additionalProperties": false,
+      "properties": {
+        "activity_bucket": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Activity Bucket",
+          "type": "array"
+        },
+        "cohort": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cohort",
+          "type": "array"
+        },
+        "cond_amount": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Cond Amount",
+          "type": "array"
+        },
+        "entity_id": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Id",
+          "type": "array"
+        },
+        "p_positive": {
+          "items": {
+            "type": "number"
+          },
+          "title": "P Positive",
+          "type": "array"
+        },
+        "pred": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Pred",
+          "type": "object"
+        },
+        "tenure_bucket": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tenure Bucket",
+          "type": "array"
+        },
+        "value_segment": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Value Segment",
+          "type": "array"
+        },
+        "y": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Y",
+          "type": "array"
+        }
+      },
+      "required": [
+        "entity_id",
+        "cohort",
+        "tenure_bucket",
+        "activity_bucket",
+        "value_segment",
+        "y",
+        "p_positive",
+        "cond_amount",
+        "pred"
+      ],
+      "title": "PredictionColumns",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "columns": {
+      "$ref": "#/$defs/PredictionColumns"
+    },
+    "fixture": {
+      "title": "Fixture",
+      "type": "boolean"
+    },
+    "fold_id": {
+      "title": "Fold Id",
+      "type": "string"
+    },
+    "n": {
+      "title": "N",
+      "type": "integer"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "fixture",
+    "run_id",
+    "fold_id",
+    "n",
+    "columns"
+  ],
+  "title": "PredictionsArtifact",
+  "type": "object"
+}

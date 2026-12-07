@@ -1,0 +1,1246 @@
+{
+  "$defs": {
+    "BootstrapRow": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "title": "Baseline",
+          "type": "string"
+        },
+        "ci_high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ci High"
+        },
+        "ci_low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ci Low"
+        },
+        "difference": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Difference"
+        },
+        "level": {
+          "title": "Level",
+          "type": "number"
+        },
+        "metric": {
+          "title": "Metric",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "n_resamples": {
+          "title": "N Resamples",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "metric",
+        "model",
+        "baseline",
+        "difference",
+        "ci_low",
+        "ci_high",
+        "n_resamples",
+        "level"
+      ],
+      "title": "BootstrapRow",
+      "type": "object"
+    },
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "amount_gamma_deviance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Amount Gamma Deviance"
+        },
+        "classifier_log_loss": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Classifier Log Loss"
+        },
+        "params": {
+          "$ref": "#/$defs/StageParamsModel"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "params",
+        "status",
+        "classifier_log_loss",
+        "amount_gamma_deviance"
+      ],
+      "title": "Candidate",
+      "type": "object"
+    },
+    "CohortRule": {
+      "additionalProperties": false,
+      "properties": {
+        "cohort": {
+          "title": "Cohort",
+          "type": "string"
+        },
+        "precedence": {
+          "title": "Precedence",
+          "type": "integer"
+        },
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cohort",
+        "precedence",
+        "rule"
+      ],
+      "title": "CohortRule",
+      "type": "object"
+    },
+    "DatasetSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "currencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Currencies",
+          "type": "array"
+        },
+        "event_time_max": {
+          "title": "Event Time Max",
+          "type": "string"
+        },
+        "event_time_min": {
+          "title": "Event Time Min",
+          "type": "string"
+        },
+        "gross_recorded_total_at_watermark": {
+          "title": "Gross Recorded Total At Watermark",
+          "type": "number"
+        },
+        "ledger_rows_not_known_at_watermark": {
+          "title": "Ledger Rows Not Known At Watermark",
+          "type": "integer"
+        },
+        "n_entities": {
+          "title": "N Entities",
+          "type": "integer"
+        },
+        "n_late_order_lines_over_4d": {
+          "title": "N Late Order Lines Over 4D",
+          "type": "integer"
+        },
+        "n_orders": {
+          "title": "N Orders",
+          "type": "integer"
+        },
+        "n_revision_rows": {
+          "title": "N Revision Rows",
+          "type": "integer"
+        },
+        "refund_total_at_watermark": {
+          "title": "Refund Total At Watermark",
+          "type": "number"
+        },
+        "regime_amount_sigma": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Regime Amount Sigma",
+          "type": "array"
+        },
+        "regime_campaign_intensity": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Regime Campaign Intensity",
+          "type": "array"
+        },
+        "regime_name": {
+          "title": "Regime Name",
+          "type": "string"
+        },
+        "regime_rate_multiplier": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Regime Rate Multiplier",
+          "type": "array"
+        },
+        "regime_years": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Regime Years",
+          "type": "array"
+        },
+        "row_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Row Counts",
+          "type": "object"
+        },
+        "watermark": {
+          "title": "Watermark",
+          "type": "string"
+        }
+      },
+      "required": [
+        "n_entities",
+        "row_counts",
+        "event_time_min",
+        "event_time_max",
+        "watermark",
+        "n_orders",
+        "n_revision_rows",
+        "n_late_order_lines_over_4d",
+        "ledger_rows_not_known_at_watermark",
+        "gross_recorded_total_at_watermark",
+        "refund_total_at_watermark",
+        "currencies",
+        "regime_name",
+        "regime_years",
+        "regime_campaign_intensity",
+        "regime_amount_sigma",
+        "regime_rate_multiplier"
+      ],
+      "title": "DatasetSummary",
+      "type": "object"
+    },
+    "DecileRow": {
+      "additionalProperties": false,
+      "properties": {
+        "bin": {
+          "title": "Bin",
+          "type": "integer"
+        },
+        "mean_observed": {
+          "title": "Mean Observed",
+          "type": "number"
+        },
+        "mean_predicted": {
+          "title": "Mean Predicted",
+          "type": "number"
+        },
+        "n": {
+          "title": "N",
+          "type": "integer"
+        },
+        "sum_observed": {
+          "title": "Sum Observed",
+          "type": "number"
+        },
+        "sum_predicted": {
+          "title": "Sum Predicted",
+          "type": "number"
+        }
+      },
+      "required": [
+        "bin",
+        "n",
+        "mean_predicted",
+        "mean_observed",
+        "sum_predicted",
+        "sum_observed"
+      ],
+      "title": "DecileRow",
+      "type": "object"
+    },
+    "FeatureDoc": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "unit",
+        "description"
+      ],
+      "title": "FeatureDoc",
+      "type": "object"
+    },
+    "FoldResult": {
+      "additionalProperties": false,
+      "properties": {
+        "bootstrap": {
+          "items": {
+            "$ref": "#/$defs/BootstrapRow"
+          },
+          "title": "Bootstrap",
+          "type": "array"
+        },
+        "cohort_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Cohort Counts",
+          "type": "object"
+        },
+        "customers_file": {
+          "title": "Customers File",
+          "type": "string"
+        },
+        "deciles": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/DecileRow"
+            },
+            "type": "array"
+          },
+          "title": "Deciles",
+          "type": "object"
+        },
+        "fold_id": {
+          "title": "Fold Id",
+          "type": "string"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "$ref": "#/$defs/PointMetrics"
+          },
+          "title": "Metrics",
+          "type": "object"
+        },
+        "models": {
+          "items": {
+            "$ref": "#/$defs/ModelInfo"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "n_test": {
+          "title": "N Test",
+          "type": "integer"
+        },
+        "n_train_entities": {
+          "title": "N Train Entities",
+          "type": "integer"
+        },
+        "n_train_rows": {
+          "title": "N Train Rows",
+          "type": "integer"
+        },
+        "predictions_file": {
+          "title": "Predictions File",
+          "type": "string"
+        },
+        "probability": {
+          "$ref": "#/$defs/ProbabilityEval"
+        },
+        "reconciliation": {
+          "$ref": "#/$defs/Reconciliation"
+        },
+        "rescale_demo": {
+          "$ref": "#/$defs/RescaleDemo"
+        },
+        "selection": {
+          "$ref": "#/$defs/Selection"
+        },
+        "slices": {
+          "items": {
+            "$ref": "#/$defs/SliceRow"
+          },
+          "title": "Slices",
+          "type": "array"
+        },
+        "split": {
+          "$ref": "#/$defs/SplitInfo"
+        },
+        "test_mean_observed": {
+          "title": "Test Mean Observed",
+          "type": "number"
+        },
+        "test_positive_rate": {
+          "title": "Test Positive Rate",
+          "type": "number"
+        },
+        "test_sum_observed": {
+          "title": "Test Sum Observed",
+          "type": "number"
+        },
+        "train_mean_label": {
+          "title": "Train Mean Label",
+          "type": "number"
+        },
+        "train_positive_rate": {
+          "title": "Train Positive Rate",
+          "type": "number"
+        },
+        "train_rows_by_origin": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Train Rows By Origin",
+          "type": "object"
+        },
+        "value_segment_edges": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Value Segment Edges",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fold_id",
+        "split",
+        "n_train_rows",
+        "n_train_entities",
+        "train_rows_by_origin",
+        "train_positive_rate",
+        "train_mean_label",
+        "n_test",
+        "test_positive_rate",
+        "test_mean_observed",
+        "test_sum_observed",
+        "value_segment_edges",
+        "models",
+        "selection",
+        "metrics",
+        "deciles",
+        "probability",
+        "slices",
+        "bootstrap",
+        "rescale_demo",
+        "reconciliation",
+        "cohort_counts",
+        "predictions_file",
+        "customers_file"
+      ],
+      "title": "FoldResult",
+      "type": "object"
+    },
+    "Hashes": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "config": {
+          "title": "Config",
+          "type": "string"
+        },
+        "data": {
+          "title": "Data",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "config",
+        "data",
+        "model"
+      ],
+      "title": "Hashes",
+      "type": "object"
+    },
+    "Manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_hashes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Artifact Hashes",
+          "type": "object"
+        },
+        "feature_set_version": {
+          "title": "Feature Set Version",
+          "type": "string"
+        },
+        "fit_at": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Fit At",
+          "type": "object"
+        },
+        "hashes": {
+          "$ref": "#/$defs/Hashes"
+        },
+        "model_seed": {
+          "title": "Model Seed",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "runtime_file": {
+          "title": "Runtime File",
+          "type": "string"
+        },
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "splits": {
+          "items": {
+            "$ref": "#/$defs/SplitInfo"
+          },
+          "title": "Splits",
+          "type": "array"
+        },
+        "target": {
+          "$ref": "#/$defs/TargetContract"
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "seed",
+        "model_seed",
+        "hashes",
+        "fit_at",
+        "splits",
+        "target",
+        "feature_set_version",
+        "artifact_hashes",
+        "runtime_file"
+      ],
+      "title": "Manifest",
+      "type": "object"
+    },
+    "MetricValue": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "MetricValue",
+      "type": "object"
+    },
+    "ModelInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "baseline",
+            "trained"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "params_json": {
+          "title": "Params Json",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "label",
+        "kind",
+        "status",
+        "description",
+        "params_json"
+      ],
+      "title": "ModelInfo",
+      "type": "object"
+    },
+    "PointMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "aggregate_bias": {
+          "$ref": "#/$defs/MetricValue"
+        },
+        "mae": {
+          "$ref": "#/$defs/MetricValue"
+        },
+        "normalized_gini": {
+          "$ref": "#/$defs/MetricValue"
+        },
+        "rmse": {
+          "$ref": "#/$defs/MetricValue"
+        },
+        "top10_capture": {
+          "$ref": "#/$defs/MetricValue"
+        },
+        "wape": {
+          "$ref": "#/$defs/MetricValue"
+        }
+      },
+      "required": [
+        "mae",
+        "rmse",
+        "wape",
+        "aggregate_bias",
+        "top10_capture",
+        "normalized_gini"
+      ],
+      "title": "PointMetrics",
+      "type": "object"
+    },
+    "ProbabilityEval": {
+      "additionalProperties": false,
+      "properties": {
+        "base_rate_brier": {
+          "$ref": "#/$defs/MetricValue"
+        },
+        "brier": {
+          "$ref": "#/$defs/MetricValue"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "reliability": {
+          "items": {
+            "$ref": "#/$defs/ReliabilityBin"
+          },
+          "title": "Reliability",
+          "type": "array"
+        }
+      },
+      "required": [
+        "model",
+        "brier",
+        "base_rate_brier",
+        "reliability"
+      ],
+      "title": "ProbabilityEval",
+      "type": "object"
+    },
+    "Reconciliation": {
+      "additionalProperties": false,
+      "properties": {
+        "customers_with_negative_net": {
+          "title": "Customers With Negative Net",
+          "type": "integer"
+        },
+        "gross_recorded_spend": {
+          "title": "Gross Recorded Spend",
+          "type": "number"
+        },
+        "net_recorded_value": {
+          "title": "Net Recorded Value",
+          "type": "number"
+        },
+        "refund_component": {
+          "title": "Refund Component",
+          "type": "number"
+        },
+        "residual": {
+          "title": "Residual",
+          "type": "number"
+        }
+      },
+      "required": [
+        "gross_recorded_spend",
+        "refund_component",
+        "net_recorded_value",
+        "residual",
+        "customers_with_negative_net"
+      ],
+      "title": "Reconciliation",
+      "type": "object"
+    },
+    "ReliabilityBin": {
+      "additionalProperties": false,
+      "properties": {
+        "bin": {
+          "title": "Bin",
+          "type": "integer"
+        },
+        "lower": {
+          "title": "Lower",
+          "type": "number"
+        },
+        "mean_predicted": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean Predicted"
+        },
+        "n": {
+          "title": "N",
+          "type": "integer"
+        },
+        "observed_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Observed Rate"
+        },
+        "upper": {
+          "title": "Upper",
+          "type": "number"
+        }
+      },
+      "required": [
+        "bin",
+        "lower",
+        "upper",
+        "n",
+        "mean_predicted",
+        "observed_rate"
+      ],
+      "title": "ReliabilityBin",
+      "type": "object"
+    },
+    "RescaleDemo": {
+      "additionalProperties": false,
+      "properties": {
+        "base_model": {
+          "title": "Base Model",
+          "type": "string"
+        },
+        "factor": {
+          "title": "Factor",
+          "type": "number"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "original": {
+          "$ref": "#/$defs/PointMetrics"
+        },
+        "rescaled": {
+          "$ref": "#/$defs/PointMetrics"
+        }
+      },
+      "required": [
+        "note",
+        "factor",
+        "base_model",
+        "original",
+        "rescaled"
+      ],
+      "title": "RescaleDemo",
+      "type": "object"
+    },
+    "Selection": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/StageParamsModel"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/Candidate"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "classifier": {
+          "$ref": "#/$defs/StageParamsModel"
+        },
+        "criterion": {
+          "title": "Criterion",
+          "type": "string"
+        },
+        "n_inner_train": {
+          "title": "N Inner Train",
+          "type": "integer"
+        },
+        "n_inner_val": {
+          "title": "N Inner Val",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "criterion",
+        "classifier",
+        "amount",
+        "candidates",
+        "n_inner_train",
+        "n_inner_val"
+      ],
+      "title": "Selection",
+      "type": "object"
+    },
+    "SliceModel": {
+      "additionalProperties": false,
+      "properties": {
+        "aggregate_bias": {
+          "$ref": "#/$defs/MetricValue"
+        },
+        "mae": {
+          "$ref": "#/$defs/MetricValue"
+        },
+        "mean_predicted": {
+          "title": "Mean Predicted",
+          "type": "number"
+        },
+        "wape": {
+          "$ref": "#/$defs/MetricValue"
+        }
+      },
+      "required": [
+        "mean_predicted",
+        "mae",
+        "wape",
+        "aggregate_bias"
+      ],
+      "title": "SliceModel",
+      "type": "object"
+    },
+    "SliceRow": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {
+          "title": "Dimension",
+          "type": "string"
+        },
+        "mean_observed": {
+          "title": "Mean Observed",
+          "type": "number"
+        },
+        "models": {
+          "additionalProperties": {
+            "$ref": "#/$defs/SliceModel"
+          },
+          "title": "Models",
+          "type": "object"
+        },
+        "n": {
+          "title": "N",
+          "type": "integer"
+        },
+        "positive_rate": {
+          "title": "Positive Rate",
+          "type": "number"
+        },
+        "segment": {
+          "title": "Segment",
+          "type": "string"
+        },
+        "sum_observed": {
+          "title": "Sum Observed",
+          "type": "number"
+        }
+      },
+      "required": [
+        "dimension",
+        "segment",
+        "n",
+        "mean_observed",
+        "sum_observed",
+        "positive_rate",
+        "models"
+      ],
+      "title": "SliceRow",
+      "type": "object"
+    },
+    "SplitInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "event_time_max": {
+          "title": "Event Time Max",
+          "type": "string"
+        },
+        "event_time_min": {
+          "title": "Event Time Min",
+          "type": "string"
+        },
+        "feature_cutoff": {
+          "title": "Feature Cutoff",
+          "type": "string"
+        },
+        "feature_snapshot_id": {
+          "title": "Feature Snapshot Id",
+          "type": "string"
+        },
+        "fit_at": {
+          "title": "Fit At",
+          "type": "string"
+        },
+        "fold_id": {
+          "title": "Fold Id",
+          "type": "string"
+        },
+        "inner_train_origins": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Inner Train Origins",
+          "type": "array"
+        },
+        "inner_val_origin": {
+          "title": "Inner Val Origin",
+          "type": "string"
+        },
+        "label_snapshot_at": {
+          "title": "Label Snapshot At",
+          "type": "string"
+        },
+        "last_train_label_end": {
+          "title": "Last Train Label End",
+          "type": "string"
+        },
+        "lookback_start": {
+          "title": "Lookback Start",
+          "type": "string"
+        },
+        "settlement_lag_days": {
+          "title": "Settlement Lag Days",
+          "type": "integer"
+        },
+        "test_label_end": {
+          "title": "Test Label End",
+          "type": "string"
+        },
+        "test_label_snapshot_id": {
+          "title": "Test Label Snapshot Id",
+          "type": "string"
+        },
+        "test_maturity": {
+          "title": "Test Maturity",
+          "type": "string"
+        },
+        "test_origin": {
+          "title": "Test Origin",
+          "type": "string"
+        },
+        "train_label_maturity_boundary": {
+          "title": "Train Label Maturity Boundary",
+          "type": "string"
+        },
+        "train_label_snapshot_id": {
+          "title": "Train Label Snapshot Id",
+          "type": "string"
+        },
+        "train_origins": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Train Origins",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fold_id",
+        "event_time_min",
+        "event_time_max",
+        "feature_cutoff",
+        "lookback_start",
+        "train_origins",
+        "inner_train_origins",
+        "inner_val_origin",
+        "last_train_label_end",
+        "train_label_maturity_boundary",
+        "fit_at",
+        "test_origin",
+        "test_label_end",
+        "test_maturity",
+        "label_snapshot_at",
+        "settlement_lag_days",
+        "feature_snapshot_id",
+        "train_label_snapshot_id",
+        "test_label_snapshot_id"
+      ],
+      "title": "SplitInfo",
+      "type": "object"
+    },
+    "StageParamsModel": {
+      "additionalProperties": false,
+      "properties": {
+        "learning_rate": {
+          "title": "Learning Rate",
+          "type": "number"
+        },
+        "max_depth": {
+          "title": "Max Depth",
+          "type": "integer"
+        },
+        "max_iter": {
+          "title": "Max Iter",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_depth",
+        "learning_rate",
+        "max_iter"
+      ],
+      "title": "StageParamsModel",
+      "type": "object"
+    },
+    "TargetContract": {
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        },
+        "discount_policy": {
+          "title": "Discount Policy",
+          "type": "string"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "entity_type": {
+          "title": "Entity Type",
+          "type": "string"
+        },
+        "horizon": {
+          "title": "Horizon",
+          "type": "integer"
+        },
+        "horizon_unit": {
+          "enum": [
+            "calendar_month",
+            "day"
+          ],
+          "title": "Horizon Unit",
+          "type": "string"
+        },
+        "population": {
+          "title": "Population",
+          "type": "string"
+        },
+        "recognition_policy": {
+          "title": "Recognition Policy",
+          "type": "string"
+        },
+        "refund_policy": {
+          "title": "Refund Policy",
+          "type": "string"
+        },
+        "target_basis": {
+          "title": "Target Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "domain",
+        "entity_type",
+        "horizon",
+        "horizon_unit",
+        "currency",
+        "target_basis",
+        "recognition_policy",
+        "refund_policy",
+        "discount_policy",
+        "population"
+      ],
+      "title": "TargetContract",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "cohort_rules": {
+      "items": {
+        "$ref": "#/$defs/CohortRule"
+      },
+      "title": "Cohort Rules",
+      "type": "array"
+    },
+    "data_origin": {
+      "const": "synthetic",
+      "title": "Data Origin",
+      "type": "string"
+    },
+    "dataset": {
+      "$ref": "#/$defs/DatasetSummary"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "features": {
+      "items": {
+        "$ref": "#/$defs/FeatureDoc"
+      },
+      "title": "Features",
+      "type": "array"
+    },
+    "fixture": {
+      "title": "Fixture",
+      "type": "boolean"
+    },
+    "folds": {
+      "items": {
+        "$ref": "#/$defs/FoldResult"
+      },
+      "title": "Folds",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "manifest": {
+      "$ref": "#/$defs/Manifest"
+    },
+    "metric_units": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Metric Units",
+      "type": "object"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "result_origin": {
+      "const": "measured",
+      "title": "Result Origin",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "slice_dimensions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Slice Dimensions",
+      "type": "object"
+    },
+    "target": {
+      "$ref": "#/$defs/TargetContract"
+    },
+    "time_conventions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Time Conventions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "fixture",
+    "run_id",
+    "name",
+    "description",
+    "data_origin",
+    "result_origin",
+    "target",
+    "dataset",
+    "cohort_rules",
+    "features",
+    "metric_units",
+    "slice_dimensions",
+    "time_conventions",
+    "limitations",
+    "manifest",
+    "folds"
+  ],
+  "title": "RunArtifact",
+  "type": "object"
+}

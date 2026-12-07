@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+node_modules/
+web/dist/
+web/public/artifacts/
+web/test-results/
+web/playwright-report/
+.DS_Store

@@ -1,0 +1,66 @@
+# Default Commerce run: ~20,000 synthetic customers, 60 months, 12-calendar-month target.
+[run]
+name = "default"
+seed = 20261206
+description = "Baseline generating regime: stable campaign intensity and spend dispersion."
+
+[data]
+n_entities = 20000
+start = 2020-01-01          # first event day (inclusive), UTC
+end = 2025-01-01            # event_time upper bound (exclusive), UTC
+watermark = 2025-01-01      # knowledge time of the evaluation snapshot
+max_ledger_events = 1500000 # generation fails if exceeded; nothing is silently truncated
+n_categories = 8
+brands_per_category = 6
+late_fraction = 0.015       # orders whose settlement record arrives 5-75 days late
+revision_fraction = 0.004   # order lines that later receive a replacing revision
+
+[regime]
+name = "baseline"
+years = [2020, 2021, 2022, 2023, 2024]
+campaign_intensity = [1.0, 1.0, 1.0, 1.0, 1.0]
+amount_sigma = [0.70, 0.70, 0.70, 0.70, 0.70]
+rate_multiplier = [1.0, 1.0, 1.0, 1.0, 1.0]
+
+[calendar]
+pre_days = 14               # purchase-deferral window before each campaign
+[[calendar.windows]]
+name = "618"
+month = 6
+start_day = 1
+end_day = 18
+boost = 2.0
+[[calendar.windows]]
+name = "11.11"
+month = 11
+start_day = 1
+end_day = 11
+boost = 2.5
+
+[target]
+domain = "commerce"
+entity_type = "customer"
+horizon = 12
+horizon_unit = "calendar_month"
+currency = "USD"
+target_basis = "gross_recorded_spend"
+recognition_policy = "order_event_time"
+refund_policy = "excluded_from_target_tracked_in_ledger"
+discount_policy = "none"
+population = "customers_known_at_or_before_as_of"
+
+[split]
+origin_start = 2020-07-01
+origin_step_months = 3
+test_origins = [2022-12-01, 2023-12-01]
+settlement_lag_days = 30
+lookback_months = 36
+
+[model]
+seed = 7
+cohort_prior_strength = 50.0
+min_positive = 30
+max_depth = [3, 6]
+learning_rate = [0.03, 0.1]
+max_iter = [100, 300]
+bootstrap_resamples = 1000

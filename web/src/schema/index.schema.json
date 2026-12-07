@@ -1,0 +1,98 @@
+{
+  "$defs": {
+    "RunIndexEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "folds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Folds",
+          "type": "array"
+        },
+        "n_entities": {
+          "title": "N Entities",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "regime": {
+          "title": "Regime",
+          "type": "string"
+        },
+        "run_file_sha256": {
+          "title": "Run File Sha256",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "name",
+        "regime",
+        "description",
+        "path",
+        "n_entities",
+        "folds",
+        "run_file_sha256"
+      ],
+      "title": "RunIndexEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "data_origin": {
+      "const": "synthetic",
+      "title": "Data Origin",
+      "type": "string"
+    },
+    "fixture": {
+      "title": "Fixture",
+      "type": "boolean"
+    },
+    "result_origin": {
+      "const": "measured",
+      "title": "Result Origin",
+      "type": "string"
+    },
+    "runs": {
+      "items": {
+        "$ref": "#/$defs/RunIndexEntry"
+      },
+      "title": "Runs",
+      "type": "array"
+    },
+    "runtime_file": {
+      "title": "Runtime File",
+      "type": "string"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "fixture",
+    "data_origin",
+    "result_origin",
+    "runs",
+    "runtime_file"
+  ],
+  "title": "WebIndex",
+  "type": "object"
+}
